@@ -29,7 +29,7 @@
   <img src="staff-logo.png" alt="Santhi Homeopathy Clinic staff">
   <h1>Santhi Clinic Staff</h1>
   <p class="sub">Clinic Management Workspace</p>
-  <a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbxE9P-KW7o9t8h9JBXpzyWo2aP4JWuOWXCsWBbPSZ-uXjgLJbTH1DoiE-4AodiIAOrl/exec">Open clinic workspace</a>
+  <a class="btn" id="open" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbxE9P-KW7o9t8h9JBXpzyWo2aP4JWuOWXCsWBbPSZ-uXjgLJbTH1DoiE-4AodiIAOrl/exec">Open clinic workspace</a>
   <button class="btn alt" id="install" type="button" hidden>Install staff app</button>
   <p id="opening">Opening the workspace…</p>
   <p class="hint">For approved clinic staff only. Sign in with your Gmail and the code we e-mail you.<br>New staff: open the workspace and tap <b>Request access</b>.</p>
@@ -37,7 +37,8 @@
 <script>
   const ws = document.getElementById('open').href;
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone || new URLSearchParams(location.search).get('app') === '1';
-  if (standalone) { document.getElementById('opening').style.display = 'block'; setTimeout(() => location.replace(ws), 400); }
+  // Installed app: open the workspace in Chrome (Google sign-in lives there). Loading it inside the app window shows Google's "unable to open the file" error on Android.
+  if (standalone) { const o = document.getElementById('opening'); o.textContent = 'Tap "Open clinic workspace" – it opens in Chrome.'; o.style.display = 'block'; }
   let promptEvt = null;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvt = e; document.getElementById('install').hidden = false; });
   document.getElementById('install').onclick = async () => { if (!promptEvt) return; promptEvt.prompt(); await promptEvt.userChoice; promptEvt = null; document.getElementById('install').hidden = true; };
